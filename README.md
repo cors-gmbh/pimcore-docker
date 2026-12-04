@@ -36,7 +36,7 @@ Cheers Dominik :)
 
 We currently build the images for following Versions:
 
- - ***Alpine***: 3.23, 3.24
+ - ***Alpine***: 3.24, 3.25
  - ***PHP***: 8.4, 8.5
  - ***Variants***: pimcore, pimcore-slim
  - ***Nginx***: 1.28, 1.29, 1.30, 1.31
@@ -67,8 +67,8 @@ Both PHP variants are built in one `docker buildx bake` run and share every laye
 
 Images are named like:
 
-- ***pimcore***: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.24-10.0-LATEST
-- ***pimcore-slim***: ghcr.io/cors-gmbh/pimcore-docker/pimcore-slim:8.4-alpine3.24-10.0-LATEST
+- ***pimcore***: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.25-10.0-LATEST
+- ***pimcore-slim***: ghcr.io/cors-gmbh/pimcore-docker/pimcore-slim:8.4-alpine3.25-10.0-LATEST
 - ***nginx***: ghcr.io/cors-gmbh/pimcore-docker/nginx:1.30-10.0-LATEST
 
 Removed in 10.0: `php-fpm`, `php-cli`, `php-fpm-debug`, `php-supervisord` and `php-fpm-blackfire`. Replace them with
@@ -77,8 +77,8 @@ Removed in 10.0: `php-fpm`, `php-cli`, `php-fpm-debug`, `php-supervisord` and `p
 ### Building locally
 
 ```sh
-docker buildx bake --load                                      # PHP 8.4 / Alpine 3.24, both variants
-PHP_VERSION=8.5 ALPINE_VERSION=3.23 docker buildx bake --load pimcore-slim
+docker buildx bake --load                                      # PHP 8.4 / Alpine 3.25, both variants
+PHP_VERSION=8.5 ALPINE_VERSION=3.24 docker buildx bake --load pimcore-slim
 ```
 
 ### SBOM
@@ -142,14 +142,14 @@ services:
       - php-debug
 
   php:
-    image: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.24-10.0-LATEST
+    image: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.25-10.0-LATEST
     depends_on:
       - db
     volumes:
       - ./:/var/www/html:cached
 
   php-debug:
-    image: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.24-10.0-LATEST
+    image: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.25-10.0-LATEST
     depends_on:
       - db
     volumes:
@@ -159,7 +159,7 @@ services:
       - PHP_IDE_CONFIG=serverName=localhost
 
   supervisord:
-    image: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.24-10.0-LATEST
+    image: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.25-10.0-LATEST
     command: supervisord
     depends_on:
       - db
@@ -187,7 +187,7 @@ two options:
 
 ```yaml
   worker-core:
-    image: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.24-10.0-LATEST
+    image: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.25-10.0-LATEST
     command: bin/console messenger:consume pimcore_core pimcore_maintenance --time-limit=300 --memory-limit=250M
     restart: unless-stopped
     stop_grace_period: 2m
@@ -197,7 +197,7 @@ two options:
       - ./:/var/www/html:cached
 
   worker-images:
-    image: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.24-10.0-LATEST
+    image: ghcr.io/cors-gmbh/pimcore-docker/pimcore:8.4-alpine3.25-10.0-LATEST
     command: bin/console messenger:consume pimcore_image_optimize --time-limit=300 --memory-limit=250M
     restart: unless-stopped
     stop_grace_period: 10m
