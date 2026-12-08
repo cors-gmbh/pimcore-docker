@@ -2,9 +2,9 @@
 // invocation so they share layers (pimcore = pimcore-slim + LibreOffice).
 //
 // Local usage:
-//   docker buildx bake --load                                 # 8.4 / alpine 3.24, both variants
+//   docker buildx bake --load                                 # 8.4 / alpine 3.25, both variants
 //   docker buildx bake --load pimcore-slim
-//   PHP_VERSION=8.5 ALPINE_VERSION=3.23 docker buildx bake --load pimcore
+//   PHP_VERSION=8.5 ALPINE_VERSION=3.24 docker buildx bake --load pimcore
 //
 // CI passes REGISTRY, ARCH_PREFIX ("amd-"/"arm-") and RELEASE_TAG and adds --push.
 
@@ -13,7 +13,7 @@ variable "PHP_VERSION" {
 }
 
 variable "ALPINE_VERSION" {
-  default = "3.24"
+  default = "3.25"
 }
 
 variable "REGISTRY" {

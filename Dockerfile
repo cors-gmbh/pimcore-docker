@@ -1,5 +1,5 @@
 ARG PHP_VERSION="8.4"
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 
 # One image per PHP/Alpine combination. It serves as php-fpm, cli (bin/console),
 # supervisord queue worker, xdebug and blackfire container; what runs is decided by

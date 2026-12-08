@@ -13,7 +13,7 @@ on:
 env:
   ARCHITECTURES: 'amd arm'
   PHP_VERSIONS: '8.4 8.5'
-  ALPINE_VERSIONS: '3.23 3.24'
+  ALPINE_VERSIONS: '3.24 3.25'
   # both variants of one php/alpine combination are built together in one bake
   # run so they share layers; the variant is only a manifest axis
   VARIANTS: 'pimcore pimcore-slim'
