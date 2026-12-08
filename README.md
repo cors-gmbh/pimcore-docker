@@ -36,8 +36,8 @@ Cheers Dominik :)
 
 We currently build the images for following Versions:
 
- - ***Alpine***: 3.23, 3.24
- - ***PHP***: 8.4, 8.5
+ - ***Alpine***: 3.24, 3.25
+ - ***PHP***: 8.2, 8.3, 8.4, 8.5
  - ***Variants***: CLI, FPM, FPM-Debug, Supervisord, FPM-Blackfire
  - ***Nginx***: 1.28, 1.29, 1.30
 
@@ -51,10 +51,10 @@ We currently build the images for following Versions:
 
 Images are named like:
 
-- ***FPM***: ghcr.io/cors-gmbh/pimcore-docker/php-fpm:8.4-alpine3.24-9.0-LATEST
-- ***FPM-Debug***: ghcr.io/cors-gmbh/pimcore-docker/php-fpm-debug:8.4-alpine3.24-9.0-LATEST
-- ***Supervisord***: ghcr.io/cors-gmbh/pimcore-docker/php-supervisord:8.4-alpine3.24-9.0-LATEST
-- ***Blackfire***: ghcr.io/cors-gmbh/pimcore-docker/php-fpm-blackfire:8.4-alpine3.24-9.0-LATEST
+- ***FPM***: ghcr.io/cors-gmbh/pimcore-docker/php-fpm:8.4-alpine3.25-9.0-LATEST
+- ***FPM-Debug***: ghcr.io/cors-gmbh/pimcore-docker/php-fpm-debug:8.4-alpine3.25-9.0-LATEST
+- ***Supervisord***: ghcr.io/cors-gmbh/pimcore-docker/php-supervisord:8.4-alpine3.25-9.0-LATEST
+- ***Blackfire***: ghcr.io/cors-gmbh/pimcore-docker/php-fpm-blackfire:8.4-alpine3.25-9.0-LATEST
 - ***Nginx***: ghcr.io/cors-gmbh/pimcore-docker/nginx:1.30-9.0-LATEST
 
 ### SBOM
@@ -114,7 +114,7 @@ services:
       - php-debug
 
   php:
-    image: ghcr.io/cors-gmbh/pimcore-docker/php-fpm:8.4-alpine3.24-9.0-LATEST
+    image: ghcr.io/cors-gmbh/pimcore-docker/php-fpm:8.4-alpine3.25-9.0-LATEST
     command: 'php-fpm'
     entrypoint: docker-php-entrypoint
     depends_on:
@@ -123,7 +123,7 @@ services:
       - ./:/var/www/html:cached
 
   php-debug:
-    image: ghcr.io/cors-gmbh/pimcore-docker/php-fpm-debug:8.4-alpine3.24-9.0-LATEST
+    image: ghcr.io/cors-gmbh/pimcore-docker/php-fpm-debug:8.4-alpine3.25-9.0-LATEST
     command: 'php-fpm'
     entrypoint: xdebug-entrypoint
     depends_on:
@@ -137,7 +137,7 @@ services:
       - PHP_IDE_CONFIG=serverName=localhost
 
   supervisord:
-    image: ghcr.io/cors-gmbh/pimcore-docker/php-supervisord:8.4-alpine3.24-9.0-LATEST
+    image: ghcr.io/cors-gmbh/pimcore-docker/php-supervisord:8.4-alpine3.25-9.0-LATEST
     depends_on:
       - db
     volumes:
